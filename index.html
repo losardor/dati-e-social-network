@@ -4,11 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dati e Social Network</title>
-<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.5}</style>
+<style>
+body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;line-height:1.5;color:#1d2d3d}
+h1{margin-bottom:0}
+h2{margin-top:2.5rem}
+ol{padding:0;list-style:none;counter-reset:passo}
+li{counter-increment:passo;border:1px solid #c9d2dc;border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+li a{font-size:1.25rem;font-weight:600}
+li a::before{content:counter(passo) ". "}
+li p{margin:.4rem 0 0}
+.avviso{background:#fff4d6;border:1px solid #e0b84a;border-radius:8px;padding:.6rem .8rem;margin-top:.7rem}
+footer{margin-top:3rem;font-size:.85rem;color:#5b6b7b}
+</style>
 </head>
 <body>
 <h1>Dati e Social Network</h1>
 <p>LUISS Scuola di Giornalismo, 2026-27</p>
-<p><a href="lezione-1/">Lezione 1</a></p>
+
+<h2>Lezione 1 · 2 dicembre 2026</h2>
+<ol>
+<li>
+<a href="lezione-1/">Slide della lezione</a>
+<p>Si aprono nel browser. Per cambiare slide usa le frecce della tastiera.</p>
+</li>
+<li>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSdcvzZH32vC37At9cPx_iq2dTjJiG3naHHAeDdjfLZOARugEw/viewform">Modulo di accesso ai dati</a>
+<p>Compilalo con l'account Google che userai in Colab. L'accesso arriva durante la lezione.</p>
+</li>
+<li>
+<a href="https://colab.research.google.com/drive/1qYA2EVSzcdT24mUqt8HvzwdpAsSICHtK">Notebook dell'esercitazione (Colab)</a>
+<p>Apri il notebook, scegli File &gt; Salva una copia in Drive e lavora sulla copia.</p>
+<p class="avviso"><strong>Il notebook funziona solo dopo il modulo.</strong> Finché non hai compilato il modulo e ricevuto l'accesso, il link non si apre e i dati non si caricano. Usa in Colab lo stesso account Google che hai scritto nel modulo.</p>
+</li>
+</ol>
+
+<footer>* Pagina preparata con l'assistenza di un'IA (vedi la dichiarazione del corso).</footer>
 </body>
 </html>
