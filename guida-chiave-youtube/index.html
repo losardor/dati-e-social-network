@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come ottenere una chiave per la YouTube Data API · Dati e Social Network</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1rem;line-height:1.5;color:#1d2d3d}
+h1{margin-bottom:.2rem}
+h1+p{margin-top:0;color:#5b6b7b}
+h2{margin-top:2.5rem}
+a{color:#1f5fa8}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem}
+th,td{border:1px solid #c9d2dc;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:#eef2f6}
+code{background:#eef2f6;padding:0 .2rem;border-radius:3px;font-size:.9em}
+pre{background:#eef2f6;padding:.7rem;border-radius:6px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+nav{font-size:.9rem;margin-bottom:1.5rem}
+@media print{nav{display:none}body{margin:0;max-width:none;font-size:10.5pt}a{color:#1d2d3d}}
+</style>
+</head>
+<body>
+<nav><a href="../">← Dati e Social Network</a></nav>
+<h1 id="come-ottenere-una-chiave-per-la-youtube-data-api">Come ottenere una chiave per la YouTube Data API</h1>
+<p>Dati e Social Network · LUISS Scuola di Giornalismo · 2026-27 *</p>
+<p>Con una chiave puoi scaricare da YouTube i dati di canali, video e commenti: titoli, date, visualizzazioni, like, testi dei commenti. È la chiave che usano i notebook del corso. Servono circa dieci minuti e un account Google.</p>
+<h2 id="prima-di-cominciare">Prima di cominciare</h2>
+<ul>
+<li>Ti serve un account Google. Se l’account LUISS non apre la console di Google Cloud, usa un account Gmail personale.</li>
+<li>La YouTube Data API è gratuita entro la quota giornaliera.</li>
+</ul>
+<h2 id="i-passi">I passi</h2>
+<ol type="1">
+<li><strong>Apri la console.</strong> Vai su <a href="https://console.cloud.google.com">console.cloud.google.com</a> e accedi. Al primo accesso Google ti chiede di accettare i termini di servizio.</li>
+<li><strong>Crea un progetto.</strong> Clicca il selettore dei progetti in alto a sinistra e scegli di crearne uno nuovo. Dagli un nome che riconosci, per esempio <code>corso-luiss-youtube</code>. Dopo qualche secondo controlla che in alto compaia il nome del progetto nuovo: i passi seguenti valgono per il progetto selezionato.</li>
+<li><strong>Attiva l’API.</strong> Apri <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com">la pagina della YouTube Data API v3</a> e clicca il pulsante per abilitarla.</li>
+<li><strong>Crea la chiave.</strong> Apri <a href="https://console.cloud.google.com/apis/credentials">la pagina delle credenziali</a>, clicca «Crea credenziali» e scegli «Chiave API». La console mostra una stringa di circa 40 caratteri: è la tua chiave.</li>
+<li><strong>Limita la chiave.</strong> Apri la chiave appena creata. Nelle restrizioni delle API scegli di limitarla e seleziona solo <code>YouTube Data API v3</code>. Salva. Se qualcuno trova la chiave, potrà usarla solo per YouTube.</li>
+<li><strong>Conserva la chiave</strong> in un posto che usi solo tu: una nota privata o un gestore di password.</li>
+</ol>
+<h2 id="controlla-che-funzioni">Controlla che funzioni</h2>
+<p>Incolla questo indirizzo nel browser, con la tua chiave al posto di <code>LA_TUA_CHIAVE</code>:</p>
+<pre><code>https://www.googleapis.com/youtube/v3/channels?part=statistics&amp;id=UCz6E3lF72mb6uoJ-mOlNo2A&amp;key=LA_TUA_CHIAVE</code></pre>
+<p>Se la chiave funziona, il browser mostra un testo con <code>viewCount</code>, <code>subscriberCount</code> e <code>videoCount</code>: sono i numeri del canale di Sky TG24. La prova costa 1 unità di quota.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Che cosa vedi</th>
+<th>Che cosa significa</th>
+<th>Che cosa fare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Un testo con <code>viewCount</code></td>
+<td>La chiave funziona</td>
+<td>Hai finito</td>
+</tr>
+<tr class="even">
+<td><code>error</code> con codice 400</td>
+<td>La chiave è incompleta o ha uno spazio in più</td>
+<td>Copiala di nuovo dalla console</td>
+</tr>
+<tr class="odd">
+<td><code>error</code> con codice 403</td>
+<td>L’API è attiva su un altro progetto, oppure la restrizione esclude YouTube</td>
+<td>Controlla il progetto selezionato in alto e ripeti i passi 3 e 5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="la-quota">La quota</h2>
+<ul>
+<li>Ogni progetto ha <strong>10.000 unità al giorno</strong>. Quasi tutte le richieste di lettura costano 1 unità: un canale, una pagina di 50 video, una pagina di 100 commenti.</li>
+<li>La ricerca per parola chiave ha un limite a parte: <strong>100 ricerche al giorno</strong>. Conviene partire da canali e video di cui conosci già l’identificativo.</li>
+<li>La quota si azzera ogni giorno a mezzanotte, ora della California: di solito alle 9:00 in Italia.</li>
+</ul>
+<h2 id="tre-regole-per-la-chiave">Tre regole per la chiave</h2>
+<ol type="1">
+<li>La chiave è personale, come una password: chi la possiede consuma la tua quota.</li>
+<li>Tienila fuori da notebook condivisi, chat, email e schermate.</li>
+<li>Se finisce in un posto pubblico, cancellala dalla pagina delle credenziali e creane una nuova.</li>
+</ol>
+<h2 id="se-resti-bloccato">Se resti bloccato</h2>
+<p>Scrivi a losardor@gmail.com: indica il passo in cui ti sei fermato e il messaggio che vedi. Lascia la chiave fuori dal messaggio.</p>
+<h2 id="per-saperne-di-più">Per saperne di più</h2>
+<ul>
+<li>Google, <a href="https://developers.google.com/youtube/registering_an_application">Registrare un’applicazione per la YouTube Data API</a> (in inglese).</li>
+<li>Google, <a href="https://developers.google.com/youtube/v3/determine_quota_cost">Costi di quota delle richieste</a> (in inglese).</li>
+</ul>
+<p>* Pagina preparata con l’assistenza di un’IA (vedi la <a href="../dichiarazione-ia/">dichiarazione del corso</a>).</p>
+</body>
+</html>
